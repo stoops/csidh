@@ -1,3 +1,5 @@
+make BITS=1024 UINT_IMPL=ui.c FP_IMPL=fp.c
+
 To build with default parameters, simply run `make` and then `sudo make
 install` to install the corresponding tools to the system. The default
 parameter BITS is set to 512.

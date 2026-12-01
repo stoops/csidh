@@ -1,4 +1,4 @@
-BITS?=512
+BITS?=1024
 ARCH := $(shell uname -p)
 CC?=gcc
 
@@ -148,7 +148,7 @@ shared-library:
 		p${BITS}-fp.o \
 		-fvisibility=hidden \
 		-o libcsidh-p${BITS}.so
-	@cc csidh-util.c -L./ -lcsidh-p${BITS} \
+	@cc csidh_util.c -L./ -lcsidh-p${BITS} \
 		-I ./ \
 		-I p${BITS}/ \
 		-std=c99 -pedantic \

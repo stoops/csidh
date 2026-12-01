@@ -15,11 +15,11 @@ void pprint_sk(private_key *y);
 
 void pprint_ss(uint64_t *z);
 
-void save_file(char *file, void *buf, uint64_t len);
+void save_file(char *file, void *buf, size_t len);
 
 void error_exit(char *str);
 
-uint64_t read_file(const char *file, uint8_t *buf, uint64_t len);
+uint64_t read_file(const char *file, uint8_t *buf, size_t len);
 
 uint64_t read_stdin(uint8_t *buf, uint64_t len);
 #endif 
