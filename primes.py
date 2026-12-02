@@ -1,7 +1,7 @@
 import math
 import random
 
-LIMIT = 4_200_000
+LIMIT = 10_000
 sieve = bytearray(b"\x01") * LIMIT
 for i in range(3, int(LIMIT**0.5) + 1, 2):
     if sieve[i]:
@@ -33,33 +33,32 @@ def is_prime(n, k=40):
             return False
     return True
 
-# Build base primorial automatically to ~2027 bits (230 odd primes: 3..1453)
+# Build base primorial to ~2037 bits (231 odd primes: 3..1459)
 base_ls = [p for p in SMALL_PRIMES if p >= 3]
 prod = 4
 idx = 0
-while prod.bit_length() < 2031:
+while prod.bit_length() < 2046:
     prod *= base_ls[idx]
     idx += 1
 
 idx -= 1
 prod //= base_ls[idx]
-base_ls = base_ls[:idx]
 
+# Swap one small prime (5) for l_last = 1741 so every factor stays <= 1741
 found = False
-for l_last in SMALL_PRIMES[idx+1:]:
-    p = prod * l_last - 1
-    bits = p.bit_length()
-    if bits < 2046:
-        continue
-    if bits > 2046:
-        break
-    if is_prime(p):
-        found = True
+for skip_idx in range(idx - 1, -1, -1):
+    sub_prod = prod // base_ls[skip_idx]
+    for l_last in base_ls[idx:280]:
+        p = sub_prod * l_last - 1
+        if p.bit_length() == 2046 and is_prime(p):
+            ls = base_ls[:skip_idx] + base_ls[skip_idx+1:idx] + [l_last]
+            found = True
+            break
+    if found:
         break
 
-assert found, "No 2048-bit prime found in range!"
+assert found, "No 2046-bit prime found in range!"
 
-ls = base_ls + [l_last]
 num_primes = len(ls)
 limbs = 32
 max_exp = math.ceil(((2 ** (1024 / num_primes)) - 1) / 2)
